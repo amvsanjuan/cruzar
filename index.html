@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cruz.ar | Software para Microemprendimientos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* --- PALETA "MODO OSCURO" TECH --- */
+            --main-bg: #030b14;    
+            --section-bg: #0a1525; 
+            --primary: #3b82f6;    
+            --accent: #f59e0b;     
+            --text: #e2e8f0;       
+            --text-muted: #94a3b8; 
+            --whatsapp: #25d366; 
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--main-bg); 
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background-color: transparent; 
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: absolute;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(3,11,20,0.9) 0%, rgba(3,11,20,0) 100%);
+        }
+
+        .logo {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 250px;
+            width: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .logo img:hover {
+            transform: scale(1.02);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a {
+            margin-left: 2rem;
+            text-decoration: none;
+            color: var(--text); 
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .cta-button {
+            background-color: var(--accent);
+            color: white !important;
+            padding: 0.6rem 1.8rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.2s, background-color 0.2s;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            background-color: #e58e00;
+        }
+
+        /* --- HERO SECTION --- */
+        header {
+            min-height: 100vh;
+            background: transparent;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 1rem;
+            padding-top: 250px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            text-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- PHILOSOPHY SECTION --- */
+        .philosophy {
+            padding: 5rem 10%;
+            background: var(--section-bg); 
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .philosophy-text h2 {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .philosophy-text h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background: var(--accent);
+            margin-top: 10px;
+        }
+
+        .philosophy-text p {
+             color: var(--text-muted);
+        }
+
+        .highlight-box {
+            background: rgba(255,255,255,0.05); 
+            padding: 2rem;
+            border-left: 5px solid var(--accent);
+            border-radius: 0 10px 10px 0;
+            margin-top: 1.5rem;
+        }
+        
+        .highlight-box p {
+            color: var(--text);
+        }
+
+        .symbol-container {
+            font-size: 15rem;
+            color: rgba(255,255,255,0.03); 
+            text-align: center;
+            font-weight: 900;
+            user-select: none;
+            position: relative;
+        }
+        
+        .symbol-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        /* --- SERVICES & PORTFOLIO --- */
+        .services {
+            padding: 5rem 10%;
+            text-align: center;
+            background-color: var(--main-bg); 
+        }
+
+        .services h2 {
+            margin-bottom: 3rem;
+            color: white;
+            font-size: 2.5rem;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--section-bg); 
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3); 
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid var(--accent);
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(255,255,255,0.05); 
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+            border-top-color: var(--primary); 
+        }
+
+        .card h3 {
+            margin-bottom: 1rem;
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            flex-grow: 1;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        /* Estilo para los links de los proyectos */
+        .card-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+            display: inline-block;
+            margin-top: auto;
+        }
+
+        .card-link:hover {
+            color: var(--accent);
+        }
+
+        /* --- WHATSAPP FLOATING BUTTON --- */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: var(--whatsapp);
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-float svg {
+            width: 35px;
+            height: 35px;
+            fill: white;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--section-bg);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-top: auto;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* --- RESPONSIVE (MÓVIL) --- */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                padding: 1rem;
+                padding-bottom: 1.5rem;
+                background: var(--main-bg); 
+            }
+            .logo img { 
+                height: 180px;
+            } 
+            .nav-links {
+                display: flex; 
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+                margin-top: 1rem;
+            }
+            .nav-links a { margin-left: 0; font-size: 0.95rem; }
+            header { padding-top: 320px; min-height: auto; padding-bottom: 4rem; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .philosophy { grid-template-columns: 1fr; }
+            .whatsapp-float { bottom: 20px; right: 20px; width: 50px; height: 50px; }
+            .whatsapp-float svg { width: 30px; height: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">
+            <img src="logo.png" alt="Logo cruz.ar">
+        </a>
+        <div class="nav-links">
+            <a href="#filosofia">Filosofía</a>
+            <a href="#portfolio">Desarrollos</a>
+            <a href="https://wa.me/5492644045139?text=Hola,%20vengo%20de%20la%20web%20cruz.ar%20y%20me%20interesa%20consultar%20por%20un%20desarrollo." target="_blank" class="cta-button">Empezar</a>
+        </div>
+    </nav>
+
+    <header>
+        <div class="hero-content">
+            <h1>Cruzá la frontera <br>hacia lo digital</h1>
+            <p>Desarrollo de software y soluciones tecnológicas a medida para microemprendimientos que buscan su siguiente nivel.</p>
+            <a href="#filosofia" class="cta-button" style="padding: 1rem 2rem; font-size: 1.1rem; margin-top: 1rem;">Conocenos</a>
+        </div>
+    </header>
+
+    <section id="filosofia" class="philosophy">
+        <div class="symbol-container">
+            +
+            <div class="symbol-overlay">cruz.ar</div>
+        </div>
+        <div class="philosophy-text">
+            <h2>¿Qué significa Cruzar?</h2>
+            <p style="margin-bottom: 1rem;">
+                En el mundo de los microemprendimientos, existe una frontera invisible entre el esfuerzo manual y el potencial digital. Para nosotros, <strong>Cruzar</strong> no es solo un verbo, es una decisión de transformación.
+            </p>
+            <p>
+                Entendemos "Cruzar" como el acto de superar la brecha tecnológica que separa a un pequeño negocio de su siguiente nivel. Es dejar atrás el desorden para pisar el terreno firme de la automatización y la eficiencia.
+            </p>
+            <div class="highlight-box">
+                <p><strong>El signo (+):</strong> Nuestro logo es una cruz, pero también es un signo de más. Porque cruzar hacia lo digital siempre debe significar sumar: <strong>sumar tiempo, sumar control y sumar tranquilidad.</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="services">
+        <h2>Nuestros Desarrollos</h2>
+        <div class="cards-container">
+            
+            <div class="card">
+                <h3>PDV (Punto De Venta PIZZARDAS)</h3>
+                <p>Sistema integral a medida para la gestión gastronómica. Permite controlar las ventas diarias, administrar el stock en tiempo real, gestionar recetas y llevar un registro preciso de los horarios del personal.</p>
+            </div>
+
+            <div class="card">
+                <h3>Calculadora de Tiempo e Intereses</h3>
+                <p>Aplicación móvil financiera desarrollada para agilizar operaciones. Calcula de forma rápida y precisa los intereses sobre pagarés y montos fijos basándose en los días transcurridos y el porcentaje aplicado.</p>
+            </div>
+
+            <div class="card">
+                <h3>misjugadas.com.ar</h3>
+                <p>Plataforma web enfocada en la recolección y control de jugadas. Su funcionalidad principal permite el envío automático de los resultados directamente a los clientes a través de notificaciones por WhatsApp.</p>
+                <a href="https://misjugadas.com.ar" target="_blank" class="card-link">Visitar sitio &rarr;</a>
+            </div>
+
+            <div class="card">
+                <h3>tuauto.com.ar</h3>
+                <p>Marketplace digital y web de compra-venta de automóviles diseñada para el mercado local, optimizando la publicación de vehículos y conectando compradores con vendedores de forma directa.</p>
+                <a href="https://tuauto.com.ar" target="_blank" class="card-link">Visitar sitio &rarr;</a>
+            </div>
+
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <p>&copy; 2026 cruz.ar - Soluciones de Software.</p>
+        <p style="opacity: 0.7; margin-top: 0.5rem; font-size: 0.9rem;">Hacemos que la tecnología trabaje para vos.</p>
+    </footer>
+
+    <a href="https://wa.me/5492644045139?text=Hola,%20vengo%20de%20la%20web%20cruz.ar%20y%20me%20interesa%20consultar%20por%20un%20desarrollo." class="whatsapp-float" target="_blank" aria-label="Escribinos por WhatsApp">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16.002 1.334c-8.09 0-14.668 6.578-14.668 14.668 0 2.586.666 5.092 1.936 7.31L1.268 30.668l7.534-1.974c2.146 1.154 4.566 1.764 7.2 1.764 8.09 0 14.668-6.578 14.668-14.668 0-8.09-6.578-14.668-14.668-14.668zM16.002 28.012c-2.22 0-4.394-.596-6.302-1.724l-.452-.268-4.688 1.228 1.252-4.572-.294-.468c-1.242-1.974-1.898-4.258-1.898-6.612 0-6.75 5.492-12.24 12.24-12.24 6.75 0 12.24 5.49 12.24 12.24s-5.49 12.24-12.24 12.24zm6.716-9.158c-.368-.184-2.18-.1076-2.518-.12-.338-.12-.584-.184-.83.184s-.952 1.2-1.166 1.446c-.214.246-.43.276-.798.092-.368-.184-1.556-.574-2.964-1.83-1.096-.978-1.836-2.186-2.05-2.554-.214-.368-.022-.568.162-.752.166-.166.368-.43.552-.646.184-.216.246-.368.368-.614.122-.246.062-.462-.03-.646-.092-.184-.83-2.002-1.136-2.74-.3-.718-.604-.62-.83-.632-.214-.012-.46-.012-.706-.012-.246 0-.646.092-.984.46s-1.29 1.26-1.29 3.076c0 1.816 1.32 3.57 1.504 3.816.184.246 2.606 3.974 6.314 5.572.882.38 1.57.608 2.106.778.884.28 1.69.24 2.326.146.712-.106 2.18-.892 2.488-1.752.308-.86.308-1.598.214-1.752-.092-.154-.338-.246-.706-.43z"/>
+        </svg>
+    </a>
+
+</body>
+</html>
